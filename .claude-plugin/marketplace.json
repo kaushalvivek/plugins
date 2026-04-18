@@ -1,0 +1,15 @@
+{
+  "name": "kaushalvivek",
+  "owner": {
+    "name": "Vivek Kaushal",
+    "url": "https://vivekkaushal.com"
+  },
+  "description": "Claude Code plugins I build for my own use, published in case they're useful to you.",
+  "plugins": [
+    {
+      "name": "spotify",
+      "source": "./plugins/spotify",
+      "description": "Control Spotify, query your listening history, and generate a magazine-style visual profile of your musical taste."
+    }
+  ]
+}
