@@ -1,0 +1,18 @@
+{
+  "name": "wrap-up",
+  "version": "1.0.0",
+  "description": "End a coding session cleanly: improve the skills you used, log what you did, keep the ideas worth keeping, and settle the git changes.",
+  "author": {
+    "name": "Vivek Kaushal",
+    "url": "https://vivekkaushal.com"
+  },
+  "homepage": "https://github.com/kaushalvivek/plugins/tree/main/plugins/wrap-up",
+  "repository": "https://github.com/kaushalvivek/plugins",
+  "license": "MIT",
+  "keywords": [
+    "session",
+    "git",
+    "skills",
+    "notes"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "user-research",
+  "version": "1.0.0",
+  "description": "Turn customer interviews into findings with evidence, and see where your team is surer than the customer was.",
+  "author": {
+    "name": "Vivek Kaushal",
+    "url": "https://vivekkaushal.com"
+  },
+  "homepage": "https://github.com/kaushalvivek/plugins/tree/main/plugins/user-research",
+  "repository": "https://github.com/kaushalvivek/plugins",
+  "license": "MIT",
+  "keywords": [
+    "user-research",
+    "interviews",
+    "product"
+  ]
+}

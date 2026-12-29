@@ -4,12 +4,34 @@
     "name": "Vivek Kaushal",
     "url": "https://vivekkaushal.com"
   },
-  "description": "Claude Code plugins I build for my own use, published in case they're useful to you.",
+  "description": "Plugins and skills by Vivek Kaushal: name a product, write up customer interviews, draw a hard idea five ways, and end a coding session cleanly.",
+  "renames": {
+    "spotify": null
+  },
   "plugins": [
     {
-      "name": "spotify",
-      "source": "./plugins/spotify",
-      "description": "Control Spotify, query your listening history, and generate a magazine-style visual profile of your musical taste."
+      "name": "naming",
+      "source": "./plugins/naming",
+      "description": "Name a company, product or feature in ten steps, from the job of the name to the final choice. Inspired by how Lexicon Branding works.",
+      "category": "productivity"
+    },
+    {
+      "name": "wrap-up",
+      "source": "./plugins/wrap-up",
+      "description": "End a coding session cleanly: improve the skills you used, log what you did, keep the ideas worth keeping, and settle the git changes.",
+      "category": "workflow"
+    },
+    {
+      "name": "user-research",
+      "source": "./plugins/user-research",
+      "description": "Turn customer interviews into findings with evidence, and see where your team is surer than the customer was.",
+      "category": "productivity"
+    },
+    {
+      "name": "visual-options",
+      "source": "./plugins/visual-options",
+      "description": "Five agents each draw one hard idea their own way, and you pick from a scored gallery.",
+      "category": "design"
     }
   ]
 }

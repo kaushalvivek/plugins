@@ -1,0 +1,17 @@
+{
+  "name": "visual-options",
+  "version": "1.0.0",
+  "description": "Five agents each draw one hard idea their own way, and you pick from a scored gallery.",
+  "author": {
+    "name": "Vivek Kaushal",
+    "url": "https://vivekkaushal.com"
+  },
+  "homepage": "https://github.com/kaushalvivek/plugins/tree/main/plugins/visual-options",
+  "repository": "https://github.com/kaushalvivek/plugins",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "visualization",
+    "diagrams"
+  ]
+}

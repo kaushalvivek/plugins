@@ -1,0 +1,17 @@
+{
+  "name": "naming",
+  "version": "1.0.0",
+  "description": "Name a company, product or feature in ten steps, from the job of the name to the final choice. Inspired by how Lexicon Branding works.",
+  "author": {
+    "name": "Vivek Kaushal",
+    "url": "https://vivekkaushal.com"
+  },
+  "homepage": "https://github.com/kaushalvivek/plugins/tree/main/plugins/naming",
+  "repository": "https://github.com/kaushalvivek/plugins",
+  "license": "MIT",
+  "keywords": [
+    "naming",
+    "branding",
+    "product"
+  ]
+}

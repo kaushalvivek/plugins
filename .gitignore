@@ -1,8 +1,6 @@
-# Secrets & runtime state (should NEVER land in the repo)
+# Secrets (should NEVER land in the repo)
 .env
 *.env
-token.json
-profile-out/
 
 # Python
 __pycache__/

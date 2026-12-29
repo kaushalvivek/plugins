@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- The pictures run code that an agent wrote, so the page may load nothing from outside.
+     This does not stop a script from leaving the page for another address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Option harness</title>
+<style>
+/* The design tokens every option uses. For a picture that will sit on an existing page, put
+   that page's colours and fonts here and in gallery.template.html under the same names. */
+:root {
+  --paper: #faf8f4; --panel: #ffffff; --sunk: #f1ede6; --line: #e2ddd3; --line-2: #cbc4b6;
+  --ink: #1c1a17; --ink-2: #4f4a43; --ink-3: #726b61; --text: #2b2823; --link: #1d5fa8;
+  --accent: #0f6b6e; --accent-ink: #ffffff; --accent-soft: #d9eeec;
+  --c-1: #c2452d; --c-2: #2f6fb0; --c-3: #a87400; --c-4: #6a4fb3;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12110f; --panel: #1a1916; --sunk: #232119; --line: #33302a; --line-2: #48443b;
+    --ink: #f0ede6; --ink-2: #c0bbb0; --ink-3: #928c81; --text: #dedad1; --link: #84b4ee;
+    --accent: #55c2c4; --accent-ink: #06282a; --accent-soft: #173637;
+    --c-1: #ee7b62; --c-2: #72a9e2; --c-3: #d9a83c; --c-4: #a991ee;
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.stage { max-width: 1120px; margin: 40px auto; padding: 0 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 32px; }
+@media (max-width: 720px) { .stage { padding: 0 10px; } .card { padding: 16px; } }
+</style>
+</head>
+<body>
+<div class="stage"><div class="card">
+<!-- FRAGMENT -->
+</div></div>
+</body>
+</html>

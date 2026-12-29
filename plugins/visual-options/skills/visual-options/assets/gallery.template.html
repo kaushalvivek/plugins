@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- The pictures run code that an agent wrote, so the page may load nothing from outside.
+     This does not stop a script from leaving the page for another address. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{TITLE}}</title>
+<style>
+:root {
+  --paper: #faf8f4; --panel: #ffffff; --sunk: #f1ede6; --line: #e2ddd3; --line-2: #cbc4b6;
+  --ink: #1c1a17; --ink-2: #4f4a43; --ink-3: #726b61; --text: #2b2823; --link: #1d5fa8;
+  --accent: #0f6b6e; --accent-ink: #ffffff; --accent-soft: #d9eeec;
+  --c-1: #c2452d; --c-2: #2f6fb0; --c-3: #a87400; --c-4: #6a4fb3;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gutter: clamp(16px, 3vw, 40px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12110f; --panel: #1a1916; --sunk: #232119; --line: #33302a; --line-2: #48443b;
+    --ink: #f0ede6; --ink-2: #c0bbb0; --ink-3: #928c81; --text: #dedad1; --link: #84b4ee;
+    --accent: #55c2c4; --accent-ink: #06282a; --accent-soft: #173637;
+    --c-1: #ee7b62; --c-2: #72a9e2; --c-3: #d9a83c; --c-4: #a991ee;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #12110f; --panel: #1a1916; --sunk: #232119; --line: #33302a; --line-2: #48443b;
+  --ink: #f0ede6; --ink-2: #c0bbb0; --ink-3: #928c81; --text: #dedad1; --link: #84b4ee;
+  --accent: #55c2c4; --accent-ink: #06282a; --accent-soft: #173637;
+  --c-1: #ee7b62; --c-2: #72a9e2; --c-3: #d9a83c; --c-4: #a991ee;
+  color-scheme: dark;
+}
+/* The pictures share this page. :where(:not(.opt-mount *)) keeps the gallery's own rules out of them,
+   whatever names their designers choose. Put it on every new rule. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1:where(:not(.opt-mount *)), h2:where(:not(.opt-mount *)), h3:where(:not(.opt-mount *)), p:where(:not(.opt-mount *)), ol:where(:not(.opt-mount *)), ul:where(:not(.opt-mount *)), dl:where(:not(.opt-mount *)), dd:where(:not(.opt-mount *)) { margin: 0; }
+a:where(:not(.opt-mount *)) { color: inherit; }
+.wrap:where(:not(.opt-mount *)) { max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); }
+
+.top:where(:not(.opt-mount *)) { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top-in:where(:not(.opt-mount *)) { max-width: 1200px; margin: 0 auto; padding: 6px var(--gutter); min-height: 54px; display: flex; align-items: center; gap: 16px; }
+.brand:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32ch; flex: 1 1 0; min-width: 0; }
+.pills:where(:not(.opt-mount *)) { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-left: auto; min-width: 0; }
+.pills a:where(:not(.opt-mount *)) { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; text-decoration: none; color: var(--ink-2); padding: 4px 11px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); white-space: nowrap; }
+.pills a b:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.pills a.on:where(:not(.opt-mount *)) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pills a.on b:where(:not(.opt-mount *)) { color: var(--paper); }
+.theme:where(:not(.opt-mount *)) { font-size: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; white-space: nowrap; flex: none; }
+
+.hero:where(:not(.opt-mount *)) { padding: 64px 0 36px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; }
+.kicker:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 14px; }
+h1:where(:not(.opt-mount *)) { font-family: var(--serif); font-size: clamp(34px, 5vw, 62px); line-height: 1.06; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.lede:where(:not(.opt-mount *)) { font-size: 18px; color: var(--ink-2); margin-top: 18px; max-width: 58ch; }
+.idea:where(:not(.opt-mount *)) { padding: 24px 26px; background: var(--accent-soft); border: 1px solid var(--line-2); border-radius: 14px; }
+.idea span:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); display: block; margin-bottom: 8px; }
+.idea p:where(:not(.opt-mount *)) { font-family: var(--serif); font-size: 21px; line-height: 1.45; color: var(--ink); }
+.idea mark:where(:not(.opt-mount *)) { background: transparent; color: inherit; font-weight: 700; }
+
+.block:where(:not(.opt-mount *)) { padding: 56px 0; border-top: 1px solid var(--line); }
+.block-h:where(:not(.opt-mount *)) { font-family: var(--serif); font-size: clamp(24px, 2.6vw, 32px); color: var(--ink); margin-bottom: 6px; line-height: 1.2; }
+.block-sub:where(:not(.opt-mount *)) { color: var(--ink-3); font-size: 15.5px; margin-bottom: 26px; max-width: 70ch; }
+.dims:where(:not(.opt-mount *)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; padding: 0; list-style: none; }
+.dims li:where(:not(.opt-mount *)) { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.dims b:where(:not(.opt-mount *)) { display: block; color: var(--ink); margin-bottom: 4px; font-size: 15px; }
+.dims p:where(:not(.opt-mount *)) { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.two:where(:not(.opt-mount *)) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; }
+.fails:where(:not(.opt-mount *)), .princ:where(:not(.opt-mount *)) { padding: 0; list-style: none; }
+.fails li:where(:not(.opt-mount *)), .princ li:where(:not(.opt-mount *)) { padding: 14px 0; border-top: 1px solid var(--line); }
+.fails b:where(:not(.opt-mount *)), .princ b:where(:not(.opt-mount *)) { color: var(--ink); font-size: 15.5px; }
+.fails p:where(:not(.opt-mount *)), .princ p:where(:not(.opt-mount *)) { font-size: 15px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+.princ span:where(:not(.opt-mount *)) { display: block; font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-top: 5px; overflow-wrap: anywhere; }
+
+.opt:where(:not(.opt-mount *)) { padding: 60px 0 36px; border-top: 1px solid var(--line); }
+.opt-head:where(:not(.opt-mount *)) { display: grid; gap: 6px; margin-bottom: 22px; max-width: 900px; }
+.opt-num:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.opt h2:where(:not(.opt-mount *)) { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; color: var(--ink); }
+.opt-line:where(:not(.opt-mount *)) { font-size: 19px; line-height: 1.45; color: var(--ink); }
+.opt-lens:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+.opt-stage:where(:not(.opt-mount *)) { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 44px 32px 32px; }
+.opt-mount { min-height: 420px; }
+.opt-loading { display: grid; place-items: center; min-height: 420px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+.replay:where(:not(.opt-mount *)) { position: absolute; top: 12px; right: 12px; font-size: 12px; border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); border-radius: 7px; padding: 3px 10px; cursor: pointer; z-index: 5; }
+.opt-body:where(:not(.opt-mount *)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; margin-top: 26px; overflow-wrap: anywhere; }
+.opt-col h3:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); margin: 20px 0 6px; font-weight: 700; }
+.opt-col h3:first-child:where(:not(.opt-mount *)) { margin-top: 0; }
+.opt-col p:where(:not(.opt-mount *)) { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.five:where(:not(.opt-mount *)) { color: var(--ink) !important; font-weight: 600; }
+.enc:where(:not(.opt-mount *)) { display: grid; gap: 6px; }
+.enc div:where(:not(.opt-mount *)) { display: grid; grid-template-columns: minmax(80px, 110px) minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 1.45; }
+.enc dt:where(:not(.opt-mount *)) { color: var(--ink); font-weight: 600; }
+.enc dd:where(:not(.opt-mount *)) { color: var(--ink-2); }
+.res:where(:not(.opt-mount *)) { padding: 0; list-style: none; display: grid; gap: 14px; }
+.res li:where(:not(.opt-mount *)) { display: grid; gap: 2px; }
+.res p:where(:not(.opt-mount *)) { color: var(--ink) !important; font-size: 14.5px !important; }
+.res span:where(:not(.opt-mount *)) { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+.res a:where(:not(.opt-mount *)) { color: var(--link); }
+.res em:where(:not(.opt-mount *)) { font-style: normal; font-size: 13.5px; color: var(--ink-2); }
+.plus:where(:not(.opt-mount *)), .minus:where(:not(.opt-mount *)) { padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.verdict:where(:not(.opt-mount *)) { color: var(--ink) !important; }
+.scores:where(:not(.opt-mount *)) { display: grid; gap: 5px; margin-top: 14px; }
+.scores div:where(:not(.opt-mount *)) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.dots:where(:not(.opt-mount *)) { display: inline-flex; gap: 3px; vertical-align: middle; }
+.dots i:where(:not(.opt-mount *)) { width: 13px; height: 7px; border-radius: 2px; background: var(--line); }
+.dots i.on:where(:not(.opt-mount *)) { background: var(--accent); }
+
+.matrix:where(:not(.opt-mount *)) { width: 100%; border-collapse: collapse; font-size: 14px; }
+.matrix th:where(:not(.opt-mount *)), .matrix td:where(:not(.opt-mount *)) { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.matrix thead th:where(:not(.opt-mount *)) { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.matrix tbody th:where(:not(.opt-mount *)) { color: var(--ink); white-space: nowrap; }
+.matrix tbody th a:where(:not(.opt-mount *)) { text-decoration: none; }
+.matrix .tot:where(:not(.opt-mount *)) { font-family: var(--mono); font-weight: 700; font-size: 16px; color: var(--ink); }
+.matrix-scroll:where(:not(.opt-mount *)) { overflow-x: auto; }
+.rec:where(:not(.opt-mount *)) { margin-top: 28px; padding: 24px 26px; border-radius: 14px; background: var(--accent-soft); border: 1px solid var(--line-2); }
+.rec h3:where(:not(.opt-mount *)) { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 8px; }
+.rec p:where(:not(.opt-mount *)) { color: var(--ink); }
+.rec p + p:where(:not(.opt-mount *)) { margin-top: 10px; }
+.foot:where(:not(.opt-mount *)) { padding: 48px 0 80px; font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 1000px) {
+  .hero:where(:not(.opt-mount *)) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .opt-body:where(:not(.opt-mount *)) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .brand:where(:not(.opt-mount *)) { display: none; }
+}
+@media (max-width: 640px) {
+  .opt-stage:where(:not(.opt-mount *)) { padding: 44px 14px 14px; }
+  .pills a:where(:not(.opt-mount *)) { font-size: 0; gap: 0; padding: 4px 9px; }
+  .pills a b:where(:not(.opt-mount *)) { font-size: 12px; }
+  .theme:where(:not(.opt-mount *)) { display: none; }
+  .idea p:where(:not(.opt-mount *)) { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="brand">{{TITLE}}</span>
+    <nav class="pills" aria-label="Options">{{NAV}}</nav>
+    <button class="theme" id="theme" type="button">light / dark</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="kicker">{{KICKER}}</p>
+      <h1>{{TITLE}}</h1>
+      <p class="lede">{{LEDE}}</p>
+    </div>
+    <div class="idea"><span>The idea</span><p>{{IDEA}}</p></div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-h">What the picture has to show</h2>
+    <p class="block-sub">The options differ in which of these they put in front.</p>
+    <ol class="dims">{{DIMS}}</ol>
+  </section>
+
+  {{BACKGROUND}}
+
+  {{SECTIONS}}
+
+  <section class="block" id="compare">
+    <h2 class="block-h">Side by side</h2>
+    <p class="block-sub">The reviewer's scores out of five, from the final pictures. Higher is better.</p>
+    <div class="matrix-scroll"><table class="matrix"><thead><tr><th scope="col">Option</th>{{CRITERIA}}<th scope="col">Total</th></tr></thead><tbody>{{MATRIX}}</tbody></table></div>
+    <div class="rec">{{RECOMMEND}}</div>
+  </section>
+  <p class="foot">Positions and sizes in every option are schematic unless a source is named.</p>
+</main>
+
+<script>
+const mounted = new Map();
+function mount(key) {
+  const host = document.querySelector(`.opt-mount[data-key="${key}"]`);
+  const tpl = document.getElementById(`tpl-${key}`);
+  host.innerHTML = "";
+  const frag = tpl.content.cloneNode(true);
+  const scripts = [...frag.querySelectorAll("script")];
+  scripts.forEach((s) => s.remove());
+  host.appendChild(frag);
+  scripts.forEach((s) => {
+    const run = document.createElement("script");
+    run.textContent = s.textContent;
+    host.appendChild(run);
+  });
+  mounted.set(key, true);
+}
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const key = entry.target.dataset.key;
+    if (entry.isIntersecting && !mounted.get(key)) mount(key);
+  });
+}, { rootMargin: "0px 0px -25% 0px", threshold: 0.15 });
+document.querySelectorAll(".opt-mount").forEach((node) => io.observe(node));
+document.querySelectorAll(".replay").forEach((button) => button.addEventListener("click", () => mount(button.dataset.key)));
+
+const pills = [...document.querySelectorAll(".pills a")];
+const opts = [...document.querySelectorAll(".opt")];
+addEventListener("scroll", () => {
+  let current = "";
+  opts.forEach((opt) => { if (opt.getBoundingClientRect().top < innerHeight * 0.4) current = opt.id; });
+  pills.forEach((pill) => pill.classList.toggle("on", pill.dataset.key === current));
+}, { passive: true });
+
+const root = document.documentElement;
+function readTheme() { try { return localStorage.getItem("visual-options-theme"); } catch { return null; } }
+function writeTheme(v) { try { localStorage.setItem("visual-options-theme", v); } catch {} }
+const saved = readTheme();
+if (saved) root.dataset.theme = saved;
+document.getElementById("theme").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  writeTheme(root.dataset.theme);
+});
+</script>
+</body>
+</html>

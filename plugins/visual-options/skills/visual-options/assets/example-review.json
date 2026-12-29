@@ -1,0 +1,122 @@
+{
+ "title": "Five ways to show why an empty chair matters",
+ "date": "2026-12-29",
+ "idea": "Spare time is what lets a queue <mark>drain</mark>. Cut it from 20% to 5% and, over the long run, the average wait goes from <mark>over an hour to over six</mark>.",
+ "dimensions": [
+  {
+   "name": "How busy",
+   "body": "80% against 95%. Busier because more people walk in, not because the barber is faster."
+  },
+  {
+   "name": "Empty minutes",
+   "body": "12 an hour against 3."
+  },
+  {
+   "name": "Random arrivals",
+   "body": "People bunch up. A quiet minute cannot be saved for the next rush."
+  },
+  {
+   "name": "The wait",
+   "body": "Long-run average 80 min against 6 h 20. One 8-hour day from empty: about 40 against 57 min. Made-up shop."
+  },
+  {
+   "name": "What you gain",
+   "body": "3.6 more cuts a day."
+  }
+ ],
+ "failures": [
+  {
+   "name": "Line chart of wait against busyness",
+   "why": "Two abstract axes and no consequence: it showed a curve, not what the curve costs."
+  },
+  {
+   "name": "Table of waiting times",
+   "why": "Numbers with nothing to see, so it was not read."
+  }
+ ],
+ "principles": [
+  {
+   "title": "Put the conclusion in the title",
+   "body": "The slant of a title changes what readers take as the message.",
+   "source": "Kong, Liu and Karahalios, CHI 2018 (abstract)"
+  },
+  {
+   "title": "Compare on a common scale",
+   "body": "Position and length are read more accurately than area or colour.",
+   "source": "Cleveland and McGill 1984 (abstract)"
+  },
+  {
+   "title": "Make quantities countable",
+   "body": "More of the same-sized mark means more.",
+   "source": "Isotype; Haroz, Kosara and Franconeri 2015 (author page)"
+  }
+ ],
+ "options": {
+  "o1": {
+   "lens": "visual metaphor",
+   "verdict": "The most memorable picture: a full tank against a nearly empty one. But a real drain runs faster when it is fuller and a barber does not, so the metaphor can suggest the line clears itself. The empty minutes sit in a separate bar, not in the sink. Its big water levels are long-run figures.",
+   "scores": {
+    "five-second clarity": 4,
+    "shows the subject": 3,
+    "shows the change": 4,
+    "honest": 3,
+    "works as a screenshot": 4,
+    "memorable": 5,
+    "works on a phone": 3
+   }
+  },
+  "o2": {
+   "lens": "countable budget",
+   "verdict": "Best at making the empty minutes the subject: 12 squares against 3, then what each buys. It asks the reader to count through four blocks, and bunching is told rather than shown.",
+   "scores": {
+    "five-second clarity": 3,
+    "shows the subject": 3,
+    "shows the change": 4,
+    "honest": 5,
+    "works as a screenshot": 3,
+    "memorable": 3,
+    "works on a phone": 4
+   }
+  },
+  "o3": {
+   "lens": "narrative sequence",
+   "verdict": "Answers 'so what?' in order: the plan, the catch, the wait, the trade. The one-day figures sit beside the long-run ones, so it survives 'but we close at night'. It is a page to read, not a glance, and very long on a phone.",
+   "scores": {
+    "five-second clarity": 3,
+    "shows the subject": 3,
+    "shows the change": 5,
+    "honest": 5,
+    "works as a screenshot": 3,
+    "memorable": 3,
+    "works on a phone": 3
+   }
+  },
+  "o4": {
+   "lens": "one annotated chart",
+   "verdict": "The quickest to read and the most compact. The reason why is only a paragraph, and it looks close to the table that was not read.",
+   "scores": {
+    "five-second clarity": 4,
+    "shows the subject": 2,
+    "shows the change": 4,
+    "honest": 4,
+    "works as a screenshot": 5,
+    "memorable": 2,
+    "works on a phone": 5
+   }
+  },
+  "o5": {
+   "lens": "flow diagram",
+   "verdict": "The only one that shows people and a chair: 3 waiting against 18. The stream widths look almost the same and randomness is barely visible. The crowd of 18 is a long-run average that an ordinary day will not produce.",
+   "scores": {
+    "five-second clarity": 4,
+    "shows the subject": 5,
+    "shows the change": 4,
+    "honest": 3,
+    "works as a screenshot": 4,
+    "memorable": 4,
+    "works on a phone": 4
+   }
+  }
+ },
+ "recommendation": "<h3>Recommendation</h3><p><b>Send option 3, the four-panel comic.</b> The last attempt drew 'so what?', and this one walks to an answer: under four extra cuts a day, paid for in everyone's waiting. If you are explaining it across a table, open with <b>option 5</b> for the picture of 3 people against 18, then use option 3 for the reason. Option 5 has the higher score total; option 3 gets the pick because it is strongest on the change and on honesty, which is where 'so what?' gets answered.</p><p><b>Before you show it:</b> the 6 h 20 is a long-run average for a line that never resets. On a single 8-hour day starting empty the simulated gap is about 40 against 57 minutes. All figures also assume nobody gives up and leaves, and that the barber finishes everyone, even after closing.</p>"
+}
